@@ -52,7 +52,7 @@ return `<div class="hero"><div class="wrap"><div class="intro">
 <div class="decor">الدكتور</div>
 <h1><img class="signature" src="theyab-name.png" alt="ذياب بن غانم المزروعي"></h1>
 <div class="tag">شاعر وباحث إماراتي</div>
-<p>من بين النخيل ورمال الصحراء، تُطلّ الإمارات في القصيدة.<br>هنا تجدون الديوان والكتب والمقالات ومحطات من المسيرة.</p>
+<p>حيث يلتقي الشعر بالفكر، وتنبض الكلمة بروح الوطن.<br>فضاء يوثّق المسيرة الأدبية والعلمية، ويحتضن الديوان الشعري والمؤلفات والمقالات ومحطات من العطاء الثقافي والمعرفي.</p>
 <div class="actions"><a class="btn" href="#diwan">${icon('book')} تصفّح الديوان</a><a class="btn outline" href="#about">عن الدكتور ${icon('arrow')}</a></div>
 </div></div></div>
 ${shelf('diwan','مختارات من الديوان')}${shelf('books','الكتب والمؤلفات')}${shelf('articles','المقالات والدراسات')}${quotesSec()}`
