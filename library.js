@@ -86,7 +86,8 @@ const booksData = [
                 year: "2025",
                 publisher: "مركز تريندز للبحوث والاستشارات",
                 summary: "كتاب يتناول القوة الناعمة ودورها في تعزيز السياسة الخارجية الإماراتية.",
-                coverColor: "0F2E24"
+                coverColor: "0F2E24",
+                cover: "cover-soft-power.jpg"
             },
             {
                 id: 5,
@@ -95,7 +96,8 @@ const booksData = [
                 year: "2026",
                 publisher: "مركز تريندز للبحوث والاستشارات",
                 summary: "كتاب يتناول الاستقلال الاستراتيجي لدولة الإمارات العربية المتحدة وإعادة تعريف الاستقلالية في عصر صراعات القوى الكبرى.",
-                coverColor: "1A4537"
+                coverColor: "1A4537",
+                cover: "cover-strategic-independence.jpg"
             },
             {
                 id: 1,

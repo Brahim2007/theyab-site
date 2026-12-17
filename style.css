@@ -274,3 +274,6 @@ footer .row{flex-direction:column;gap:10px}.verse{display:block;font-size:21px}.
 .pub-item > div{flex:1 1 100%;order:3}
 .pub-item svg{display:none}
 }
+.cover.has-img{padding:0;background:none;overflow:hidden}
+.cover.has-img:before{display:none}
+.cover.has-img img{width:100%;height:100%;object-fit:cover;display:block}

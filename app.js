@@ -134,7 +134,7 @@ media:`<div class="media-grid">
 }
 function bookCard(b){
 return `<a class="book-card" href="#${b.key}">
-<div class="cover" style="--cover:#${b.coverColor||'0F2E24'}"><span class="cover-brand">د. ذياب بن غانم المزروعي</span><strong>${b.title}</strong><span class="cover-year">${b.year}</span></div>
+<div class="cover${b.cover?' has-img':''}" style="--cover:#${b.coverColor||'0F2E24'}">${b.cover?`<img src="${b.cover}" alt="غلاف كتاب ${b.title}">`:`<span class="cover-brand">د. ذياب بن غانم المزروعي</span><strong>${b.title}</strong><span class="cover-year">${b.year}</span>`}</div>
 <div class="book-body"><div class="meta"><span>${b.type}</span><span>${b.year}</span></div><h3>${b.title}</h3><p class="publisher">${b.publisher}</p><p>${b.summary}</p><b>فهرس الكتاب ومقتطفات ${icon('arrow')}</b></div></a>`
 }
 function booksPage(){
