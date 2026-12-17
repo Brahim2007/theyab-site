@@ -16,7 +16,7 @@ header .row{height:88px}
 nav{gap:clamp(18px,2.25vw,42px)}
 nav a{position:relative;padding:12px 0}
 nav a.active,a:hover,button:hover,.label,.decor{color:var(--gold)}
-.active:after{content:'';position:absolute;bottom:4px;background:#b28c4a;height:2px;width:80%}
+nav a.active:after{content:'';position:absolute;bottom:4px;background:#b28c4a;height:2px;width:80%}
 .btn{border:1px solid var(--green);border-radius:7px;background:var(--green);color:white;padding:10px 24px;font-weight:600}
 .btn:hover{background:#23594b;color:white}
 .outline{background:#fff9;color:var(--green);border-color:#a48b57}
