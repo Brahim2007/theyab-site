@@ -253,3 +253,24 @@ footer .row{flex-direction:column;gap:10px}.verse{display:block;font-size:21px}.
 #contact-form .form-actions .btn{width:100%}
 #toast{inset-inline-start:16px;bottom:16px;padding:12px 16px}
 }
+
+/* about additions */
+.center-head .bio-lead{font-size:16.5px;line-height:1.95;max-width:680px;color:#3d463f}
+.notable{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.notable span{font-size:13px;font-weight:600;color:var(--green);background:var(--sand);border:1px solid #e4d8c2;border-radius:9px;padding:5px 12px}
+.pubs{margin-top:32px;background:#fff;border:1px solid #e4d8c280;border-radius:24px;padding:34px;box-shadow:0 4px 14px #3724080a}
+.pub-list{display:grid;gap:14px}
+.pub-item{display:flex;align-items:center;gap:16px;padding:16px 18px;border:1px solid #e4d8c2;border-radius:14px;background:var(--paper);text-align:start}
+.pub-item:hover{border-color:#c2aa79;background:#fff}
+.pub-year{flex:none;min-width:58px;text-align:center;font-size:13px;font-weight:700;color:#d4b982;background:var(--green);border-radius:10px;padding:6px 10px}
+.pub-item > div{flex:1}
+.pub-item h4{margin:0;font-size:17px;line-height:1.65;color:var(--green)}
+.pub-item p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.pub-item svg{color:var(--gold);flex:none}
+.cover strong{font-size:16px;line-height:1.65}
+@media(max-width:720px){
+.pubs{padding:24px}
+.pub-item{align-items:flex-start;flex-wrap:wrap;gap:10px}
+.pub-item > div{flex:1 1 100%;order:3}
+.pub-item svg{display:none}
+}

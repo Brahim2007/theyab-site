@@ -84,22 +84,28 @@ ${p.verses?p.verses.map(v=>`<div class="verse">${v.split('•').map(t=>`<span>${
 ${warning}<div class="actions"><button class="btn" id="copy">نسخ الرابط</button><a class="btn outline" href="#${p.group}">${pages[p.group]} ${icon('arrow')}</a></div></article>`
 }
 const extra={
-about:`<div class="center-head"><span class="eyebrow">التعريف بالشخصية</span><h2>المسيرة العلمية والأدبية</h2><p>توثيق للمحطات الأكاديمية والبحثية، والتجربة الشعرية والإبداعية الموثقة.</p></div>
+about:`<div class="center-head"><span class="eyebrow">التعريف بالشخصية</span><h2>المسيرة العلمية والأدبية</h2>
+<p class="bio-lead">الدكتور ذياب بن غانم المزروعي، كاتب وباحث وشاعر إماراتي من إمارة دبي، يجمع بين المسيرة الأكاديمية والفكرية والإبداع الأدبي، وله إسهامات في العلوم السياسية والدراسات الاستراتيجية والشعر النبطي.</p></div>
 <div class="about-grid">
 <div class="track-card">
 <div class="track-head"><span class="icon-box">${icon('cap')}</span><div><h3>المسيرة العلمية والبحثية</h3><small>المؤهلات الأكاديمية والاهتمامات المعرفية</small></div></div>
 <div class="timeline">
-<div class="tl-item"><span class="dot gold"></span><span class="k">الدراسات العليا</span><h4>درجة الدكتوراه</h4><p>تخصص معمق في الدراسات الإنسانية والأدبية، مع التركيز على تحليل الخطاب الثقافي والهوية الوطنية.</p></div>
-<div class="tl-item"><span class="dot"></span><span class="k">البحث العلمي</span><h4>الاهتمامات البحثية</h4><p>الأدب الإماراتي الحديث، الموروث الشعبي، جماليات القصيدة الفصيحة والنبطية، ودور الثقافة في بناء الوعي المجتمعي.</p></div>
-<div class="tl-item"><span class="dot"></span><span class="k">الإسهامات الأكاديمية</span><h4>الأوراق العلمية والمؤتمرات</h4><p>تقديم العديد من الأبحاث المحكّمة والمشاركة في الندوات الفكرية المتخصصة داخل الدولة وخارجها.</p></div>
+<div class="tl-item"><span class="dot gold"></span><span class="k">الدرجة العلمية</span><h4>الدكتوراه في العلوم السياسية</h4><p>جامعة مؤتة.</p></div>
+<div class="tl-item"><span class="dot"></span><span class="k">الدراسات العليا</span><h4>الماجستير في العلاقات الدولية</h4><p>جامعة أبوظبي.</p></div>
+<div class="tl-item"><span class="dot"></span><span class="k">الدراسات العليا</span><h4>الماجستير في إدارة الجودة</h4><p>جامعة وولونغونغ الأسترالية.</p></div>
+<div class="tl-item"><span class="dot"></span><span class="k">الدراسات العليا</span><h4>الماجستير في الإدارة والدراسات الاستراتيجية</h4><p>جامعة مؤتة.</p></div>
+<div class="tl-item"><span class="dot"></span><span class="k">الاهتمامات البحثية</span><h4>العلوم السياسية والدراسات الاستراتيجية</h4><p>إسهامات فكرية وبحثية في العلوم السياسية والدراسات الاستراتيجية والشعر النبطي.</p></div>
 </div></div>
 <div class="track-card">
 <div class="track-head"><span class="icon-box sand">${icon('feather')}</span><div><h3>المسيرة الأدبية والشعرية</h3><small>التجربة الإبداعية والمشاركات الأدبية</small></div></div>
 <div class="timeline">
-<div class="tl-item"><span class="dot gold"></span><span class="k">البدايات والتكوين</span><h4>نشأة التجربة الشعرية</h4><p>انطلقت علاقته بالشعر من البيئة الإماراتية الأصيلة، متأثراً بالمجالس الأدبية والشعر العربي الكلاسيكي والنبطي.</p></div>
-<div class="tl-item"><span class="dot"></span><span class="k">الأغراض الشعرية</span><h4>تنوع القصيدة وعمقها</h4><p>تتنوع قصائده بين الشعر الوطني الذي يوثق منجزات الاتحاد، وقصائد الحكمة والتأمل الإنساني، والوجدانيات الرفيعة.</p></div>
-<div class="tl-item"><span class="dot"></span><span class="k">الأمسيات والمنابر</span><h4>الحضور في المحافل الأدبية</h4><p>إحياء أمسيات شعرية كبرى والمشاركة في المهرجانات الثقافية والوطنية.</p></div>
-</div></div>
+<div class="tl-item"><span class="dot gold"></span><span class="k">الأغراض الشعرية</span><h4>القصائد الوطنية والاجتماعية والغزلية</h4><p>له العديد من القصائد الوطنية والاجتماعية والغزلية، ومشاركات في الأمسيات والمهرجانات الشعرية داخل الإمارات وخارجها، منها ملتقى الشارقة للشعر الشعبي ومهرجان الجنادرية في السعودية.</p></div>
+<div class="tl-item"><span class="dot"></span><span class="k">أبرز قصائده</span><h4>مختارات من شعره</h4>
+<div class="notable">${['فخر الرتب','زايد وراشد','الزعيم الحر','النهج الواضح','العهد المبرم','وصية شهيد','عيد الحق','عزاز النفوس'].map(t=>`<span>${t}</span>`).join('')}</div></div>
+</div></div></div>
+<div class="pubs">
+<div class="track-head"><span class="icon-box">${icon('book')}</span><div><h3>المؤلفات والإصدارات العلمية</h3><small>صدرت عن مركز تريندز للبحوث والاستشارات</small></div></div>
+<div class="pub-list">${booksData.slice(0,2).map(b=>`<a class="pub-item" href="#${b.key}"><span class="pub-year">${b.year}</span><div><h4>${b.title}</h4><p>صدر عن ${b.publisher}.</p></div>${icon('arrow')}</a>`).join('')}</div>
 </div>`,
 vision:`<div class="vision-panel">
 <div class="vision-intro"><span class="eyebrow">الفكر والقيم</span><h2>الرؤية والرسالة الثقافية</h2>
