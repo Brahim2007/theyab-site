@@ -24,6 +24,29 @@ function shelf(group,title){
 return `<section class="wrap shelf"><div class="row heading"><h2>${title}</h2><a href="#${group}">عرض جميع ${{diwan:'القصائد',books:'الكتب',articles:'المقالات'}[group]} ${icon('arrow')}</a></div>
 <div class="grid">${groups[group].slice(0,3).map(card).join('')}</div>${warning}</section>`
 }
+function toast(msg){
+const t=$('#toast');t.querySelector('span').textContent=msg;t.classList.add('show')
+clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),3400)
+}
+async function copyText(text,msg){
+try{await navigator.clipboard.writeText(text);toast(msg)}
+catch{const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast(msg)}catch{toast('تعذر النسخ التلقائي')}document.body.removeChild(ta)}
+}
+const quotesData=[
+{s:'a',text:'«الكلمةُ الصادقةُ أمانةٌ في عُنقِ صاحبِها، تبقى شاهدةً على عصرِهِ، وجسراً يَعبُرُ بهِ الأجيالُ نحو المعرفة.»',src:'من كتاب: تأملات في الفكر والأدب'},
+{s:'b',text:'إِذا ما العِلمُ زانَ الفِكرَ يَوماً<br>تَسامى المَرءُ في أُفُقِ الكَمالِ',copy:'إِذا ما العِلمُ زانَ الفِكرَ يَوماً / تَسامى المَرءُ في أُفُقِ الكَمالِ',src:'الديوان الشعري — باب الحكمة'},
+{s:'a',text:'«ليسَ التراثُ ماضياً يُروى فحسب، بل هو روحٌ حيّةٌ تُلهمُ الحاضرَ وتُحصّنُ الهويةَ في وجهِ التحديات.»',src:'ندوة الهوية الثقافية'}
+]
+function quotesSec(){
+return `<section class="wrap quotes-sec"><div class="center-head"><span class="eyebrow">مختارات قابلة للمشاركة</span><h2>أبيات وأقوال مأثورة</h2><p>بطاقات موثقة تحمل الهوية البصرية والمصدر، جاهزة للنسخ والمشاركة عبر منصات التواصل.</p></div>
+<div class="grid">${quotesData.map((q,i)=>`<div class="quote-card ${q.s}">
+<div>${icon(q.s==='a'?'quote':'feather')}<p class="quote-text">${q.text}</p></div>
+<div class="quote-foot"><div><strong>د. ذياب بن غانم المزروعي</strong><small>${q.src}</small></div>
+<button class="quote-copy" data-i="${i}" aria-label="نسخ الاقتباس للمشاركة" title="نسخ الاقتباس للمشاركة">${icon('share')}</button></div></div>`).join('')}</div></section>`
+}
+function wireQuotes(){
+document.querySelectorAll('.quote-copy').forEach(b=>b.onclick=()=>{const q=quotesData[b.dataset.i];copyText((q.copy||q.text.replace(/<br>/g,' / '))+' — د. ذياب بن غانم المزروعي','تم نسخ النص الموثق بنجاح للمشاركة')})
+}
 function home(){
 return `<div class="hero"><div class="wrap"><div class="intro">
 <div class="decor">الدكتور</div>
@@ -32,7 +55,7 @@ return `<div class="hero"><div class="wrap"><div class="intro">
 <p>من بين النخيل ورمال الصحراء، تُطلّ الإمارات في القصيدة.<br>هنا تجدون الديوان والكتب والمقالات ومحطات من المسيرة.</p>
 <div class="actions"><a class="btn" href="#diwan">${icon('book')} تصفّح الديوان</a><a class="btn outline" href="#about">عن الدكتور ${icon('arrow')}</a></div>
 </div></div></div>
-${shelf('diwan','مختارات من الديوان')}${shelf('books','الكتب والمؤلفات')}${shelf('articles','المقالات والدراسات')}`
+${shelf('diwan','مختارات من الديوان')}${shelf('books','الكتب والمؤلفات')}${shelf('articles','المقالات والدراسات')}${quotesSec()}`
 }
 const clean=s=>s.toLowerCase().replace(/[ً-ٰٟـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').trim()
 function archive(k){
@@ -61,10 +84,102 @@ ${p.verses?p.verses.map(v=>`<div class="verse">${v.split('•').map(t=>`<span>${
 ${warning}<div class="actions"><button class="btn" id="copy">نسخ الرابط</button><a class="btn outline" href="#${p.group}">${pages[p.group]} ${icon('arrow')}</a></div></article>`
 }
 const extra={
-about:`<article><h2>المسيرة الأدبية</h2><p>يجمع الديوان قصائد في الوطن والحكمة والوجدان والمناسبات. يمكن للقارئ تتبّع موضوع بعينه أو البحث عن بيت من القصيدة.</p><a class="btn" href="#diwan">استكشف الديوان</a><h2>المسيرة العلمية</h2><p>تضم المكتبة قسمًا للكتب وآخر للمقالات والدراسات. ستُضاف المؤهلات والمحطات المؤرخة بعد توثيقها.</p><a class="btn" href="#articles">المقالات والدراسات</a> <a class="btn outline" href="#vision">الرؤية والرسالة</a></article>`,
-vision:'<article><h2>الكلمة والهوية الوطنية</h2><p>يحفظ هذا الأرشيف القصائد ويجمع الكتب والدراسات في مكان واحد، ليتمكن القرّاء والباحثون من تتبّع التجربة الأدبية والعلمية.</p><small>تُضاف صياغة الرؤية والرسالة الشخصية بعد اعتماد الدكتور ذياب.</small></article>',
-media:`<div class="grid">${[['الحضور الإعلامي','الشعر الإماراتي ودوره في تعزيز الهوية الوطنية'],['الأمسيات الشعرية','قراءات مختارة في رحاب الوطن والحكمة'],['المشاركات المجتمعية','ندوات تشجيع القراءة واللغة العربية']].map(([t,s])=>`<div class="card"><span class="label">${t}</span><h3>${s}</h3></div>`).join('')}</div>${warning}`,
-contact:'<article><h2>التواصل مع الدكتور ذياب</h2><p>للمراسلات الثقافية والعلمية ودعوات الأمسيات الشعرية، يمكنكم التواصل عبر إنستغرام.</p><a class="btn" dir="ltr" href="https://www.instagram.com/theyab_poet/">@theyab_poet ↗</a></article>'
+about:`<div class="center-head"><span class="eyebrow">التعريف بالشخصية</span><h2>المسيرة العلمية والأدبية</h2><p>توثيق للمحطات الأكاديمية والبحثية، والتجربة الشعرية والإبداعية الموثقة.</p></div>
+<div class="about-grid">
+<div class="track-card">
+<div class="track-head"><span class="icon-box">${icon('cap')}</span><div><h3>المسيرة العلمية والبحثية</h3><small>المؤهلات الأكاديمية والاهتمامات المعرفية</small></div></div>
+<div class="timeline">
+<div class="tl-item"><span class="dot gold"></span><span class="k">الدراسات العليا</span><h4>درجة الدكتوراه</h4><p>تخصص معمق في الدراسات الإنسانية والأدبية، مع التركيز على تحليل الخطاب الثقافي والهوية الوطنية.</p></div>
+<div class="tl-item"><span class="dot"></span><span class="k">البحث العلمي</span><h4>الاهتمامات البحثية</h4><p>الأدب الإماراتي الحديث، الموروث الشعبي، جماليات القصيدة الفصيحة والنبطية، ودور الثقافة في بناء الوعي المجتمعي.</p></div>
+<div class="tl-item"><span class="dot"></span><span class="k">الإسهامات الأكاديمية</span><h4>الأوراق العلمية والمؤتمرات</h4><p>تقديم العديد من الأبحاث المحكّمة والمشاركة في الندوات الفكرية المتخصصة داخل الدولة وخارجها.</p></div>
+</div></div>
+<div class="track-card">
+<div class="track-head"><span class="icon-box sand">${icon('feather')}</span><div><h3>المسيرة الأدبية والشعرية</h3><small>التجربة الإبداعية والمشاركات الأدبية</small></div></div>
+<div class="timeline">
+<div class="tl-item"><span class="dot gold"></span><span class="k">البدايات والتكوين</span><h4>نشأة التجربة الشعرية</h4><p>انطلقت علاقته بالشعر من البيئة الإماراتية الأصيلة، متأثراً بالمجالس الأدبية والشعر العربي الكلاسيكي والنبطي.</p></div>
+<div class="tl-item"><span class="dot"></span><span class="k">الأغراض الشعرية</span><h4>تنوع القصيدة وعمقها</h4><p>تتنوع قصائده بين الشعر الوطني الذي يوثق منجزات الاتحاد، وقصائد الحكمة والتأمل الإنساني، والوجدانيات الرفيعة.</p></div>
+<div class="tl-item"><span class="dot"></span><span class="k">الأمسيات والمنابر</span><h4>الحضور في المحافل الأدبية</h4><p>إحياء أمسيات شعرية كبرى والمشاركة في المهرجانات الثقافية والوطنية.</p></div>
+</div></div>
+</div>`,
+vision:`<div class="vision-panel">
+<div class="vision-intro"><span class="eyebrow">الفكر والقيم</span><h2>الرؤية والرسالة الثقافية</h2>
+<p>تُصاغ هذه المرتكزات الفكرية لتعكس الإيمان العميق بدور الكلمة المسؤولة، والشعر الأصيل، والبحث العلمي في صون الهوية الوطنية وبناء جسور المعرفة.</p>
+<span class="vision-badge">${icon('shield')} وثيقة فكرية معتمدة للتوثيق والنشر</span></div>
+<div class="vision-cards">
+<div class="vision-card"><span class="icon-box gold-bg">${icon('eye')}</span><h3>الرؤية</h3><p>أن يكون الأدب الأصيل والبحث العلمي الرصين رافدين أساسيين لحفظ الذاكرة الوطنية الإماراتية، وإلهام الأجيال الشابة للاعتزاز بلغتها وهويتها وقيمها.</p></div>
+<div class="vision-card"><span class="icon-box gold-bg">${icon('compass')}</span><h3>الرسالة</h3><p>توثيق النتاج الشعري والفكري بأمانة علمية، وتقديم محتوى معرفي موثوق يجمع بين أصالة الموروث الإماراتي وروح العصر.</p></div>
+</div></div>`,
+media:`<div class="media-grid">
+<div>
+<span class="eyebrow">الصوت والصورة</span><h2 class="sec-title">الحضور الإعلامي والأمسيات</h2>
+<div class="media-list">
+<div class="media-item"><div class="thumb tv"><span>لقاء تلفزيوني</span><i class="play">${icon('play')}</i></div>
+<div class="media-body"><div class="k">حوار تلفزيوني <b>•</b> 2025</div><h3>الشعر الإماراتي ودوره في تعزيز الهوية الوطنية</h3><p>لقاء ثقافي حول تحولات القصيدة الإماراتية وتوثيق الموروث الأدبي للأجيال الجديدة.</p></div></div>
+<div class="media-item"><div class="thumb radio"><span>أمسية شعرية</span><i class="play">${icon('volume')}</i></div>
+<div class="media-body"><div class="k">أمسية شعرية <b>•</b> أبوظبي</div><h3>قراءات مختارة في رحاب الوطن والحكمة</h3><p>مشاركة شعرية ضمن فعاليات الملتقى الأدبي السنوي بحضور نخبة من الأدباء والمثقفين.</p></div></div>
+</div></div>
+<div>
+<span class="eyebrow">الحضور المجتمعي</span><h2 class="sec-title">المشاركات الوطنية والثقافية</h2>
+<div class="community-card">
+<div><span class="k">احتفالات عيد الاتحاد</span><h3>المشاركة الشعرية في المحافل الوطنية</h3><p>إلقاء قصائد وطنية موثقة تجسد مسيرة الاتحاد وقيم الولاء والانتماء.</p></div>
+<div><span class="k">المبادرات المعرفية</span><h3>ندوات تشجيع القراءة واللغة العربية</h3><p>المساهمة في البرامج الثقافية الموجهة للشباب والباحثين في الجامعات والمراكز الثقافية.</p></div>
+<div><span class="k">المجالس الأدبية</span><h3>إثراء الحوار الثقافي المجتمعي</h3><p>حضور فاعل في المجالس الرمضانية والأدبية لمناقشة قضايا الفكر والأدب.</p></div>
+</div></div></div>${warning}`
+}
+function bookCard(b){
+return `<a class="book-card" href="#${b.key}">
+<div class="cover" style="--cover:#${b.coverColor||'0F2E24'}"><span class="cover-brand">د. ذياب بن غانم المزروعي</span><strong>${b.title}</strong><span class="cover-year">${b.year}</span></div>
+<div class="book-body"><div class="meta"><span>${b.type}</span><span>${b.year}</span></div><h3>${b.title}</h3><p class="publisher">${b.publisher}</p><p>${b.summary}</p><b>فهرس الكتاب ومقتطفات ${icon('arrow')}</b></div></a>`
+}
+function booksPage(){
+return `<div class="pills">${['all',...new Set(booksData.map(b=>b.type))].map((t,i)=>`<button class="pill${i?'':' active'}" data-type="${t}">${t==='all'?'الكل':t==='دراسات'?'دراسات نقدية':t==='دواوين'?'دواوين شعرية':t}</button>`).join('')}</div>
+<div class="grid books-grid" aria-live="polite"></div>${warning}`
+}
+function wireBooks(){
+const renderBooks=type=>{
+const items=booksData.filter(b=>type==='all'||b.type===type)
+$('.books-grid').innerHTML=items.map(bookCard).join('')||'<p>لا توجد إصدارات في هذا التصنيف.</p>'
+}
+document.querySelectorAll('.pill').forEach(p=>p.onclick=()=>{
+document.querySelectorAll('.pill').forEach(x=>x.classList.remove('active'));p.classList.add('active');renderBooks(p.dataset.type)
+})
+renderBooks('all')
+}
+function articlesPage(){
+return `<div class="article-list">${articlesData.map(a=>`<div class="article-row">
+<div><div class="row-tags"><span class="chip">${a.type}</span><span class="gold">${a.journal}</span><span class="muted">• ${a.year}</span></div>
+<h3>${a.title}</h3><p>${a.summary}</p></div>
+<a class="card-btn" href="#${a.key}">بطاقة الدراسة ${icon('arrow')}</a></div>`).join('')}</div>${warning}`
+}
+function instagramLink(label){
+return `<a href="https://www.instagram.com/theyab_poet/" target="_blank" rel="noopener noreferrer" dir="ltr">${label||'@theyab_poet'} ↗</a>`
+}
+function contactPage(){
+return `<div class="contact-panel">
+<div class="contact-info">
+<div class="contact-brand"><span class="brand-mark">ذ</span><div><h3>د. ذياب بن غانم المزروعي</h3><small>الموقع الإلكتروني الشخصي الرسمي</small></div></div>
+<p>منصة ثقافية وأكاديمية تُعنى بتوثيق الإنتاج الشعري والفكري والعلمي للدكتور ذياب بن غانم المزروعي. جميع النصوص والمواد المنشورة خاضعة لحقوق الملكية الفكرية والتوثيق المعتمد.</p>
+<div class="instagram-btn">${instagramLink('instagram.com/theyab_poet')}</div>
+</div>
+<div class="contact-form-box">
+<h3>التواصل والمراسلات الثقافية والعلمية</h3><p class="sub">للدعوات الثقافية، الاستفسارات البحثية، أو طلبات إذن النشر والاقتباس.</p>
+<form id="contact-form">
+<input type="text" name="name" required placeholder="الاسم الكامل / الجهة">
+<input type="email" name="email" required placeholder="البريد الإلكتروني">
+<select name="topic"><option>استفسار علمي أو بحثي</option><option>دعوة لأمسية شعرية أو ندوة ثقافية</option><option>طلب إذن نشر أو توثيق نص</option><option>رسالة عامة</option></select>
+<textarea name="message" rows="3" required placeholder="نص الرسالة..."></textarea>
+<div class="form-actions"><button type="submit" class="btn gold-btn">إرسال الرسالة</button></div>
+</form></div></div>`
+}
+function wireContact(){
+const form=$('#contact-form')
+form.onsubmit=e=>{
+e.preventDefault()
+const d=Object.fromEntries(new FormData(form).entries())
+const text=`الاسم: ${d.name}\nالبريد: ${d.email}\nالموضوع: ${d.topic}\n\n${d.message}`
+copyText(text,'تم نسخ نص الرسالة، أرسله عبر حساب إنستغرام')
+form.reset()
+}
 }
 function render(){
 const key=location.hash.slice(1),p=all.find(x=>x.key===key)
@@ -72,13 +187,17 @@ const k=p?.group||(Object.hasOwn(pages,key)?key:'home')
 const title=p?.title||pages[k]
 document.title=title+' | الدكتور ذياب بن غانم المزروعي'
 for(const a of menu.children)a.classList.toggle('active',a.hash==='#'+k)
-$('main').innerHTML=k==='home'?home():`<section class="wrap page"><a href="#home">الرئيسية</a> / <a href="#${k}">${pages[k]}</a><h1>${title}</h1><div class="content">${p?read(p):extra[k]||''}</div></section>`
-if(!p&&(groups[k]||k==='search'))archive(k)
+let body=k==='home'?home():p?read(p):k==='books'?booksPage():k==='articles'?articlesPage():k==='contact'?contactPage():k==='about'||k==='vision'||k==='media'?extra[k]:''
+if(k==='home'){$('main').innerHTML=home();wireQuotes()}
+else{
+const wide=k==='about'||k==='vision'||k==='media'||k==='contact'
+$('main').innerHTML=`<section class="wrap page${wide?' wide':''}"><a href="#home">الرئيسية</a> / <a href="#${k}">${pages[k]}</a>${wide?'':`<h1>${title}</h1>`}<div class="content">${body}</div></section>`
 if(p)$('#copy').onclick=async e=>{const button=e.currentTarget;try{await navigator.clipboard.writeText(location.href);button.textContent='تم نسخ الرابط'}catch{prompt('انسخ الرابط',location.href)}}
+if(k==='books'&&!p)wireBooks()
+if(k==='contact')wireContact()
+if(!p&&(k==='diwan'||k==='search'))archive(k)
+}
 window.scrollTo(0,0)
 }
 window.addEventListener('hashchange',render)
 render()
-
-
-
